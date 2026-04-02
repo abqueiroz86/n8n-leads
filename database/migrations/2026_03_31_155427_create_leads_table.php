@@ -14,8 +14,9 @@ return new class extends Migration
         Schema::create('leads', function (Blueprint $table) {
             $table->id();
             $table->integer('project_id')->unsigned();
-            $table->string('name');
-            $table->timestamp('date')->default(DB::raw('CURRENT_TIMESTAMP'));
+            $table->string('name')->nullable();
+            $table->string('phone')->unique();
+            $table->timestampTz('date')->useCurrent();
             $table->integer('bought')->default(0);
             $table->timestamps();
         });

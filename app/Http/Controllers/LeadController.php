@@ -12,7 +12,19 @@ class LeadController extends Controller
      */
     public function index()
     {
-        //
+        $leads = Lead::all();
+
+        $leadsFormatados = $leads->map(function ($lead) {
+            return [
+                'id' => $lead->id,
+                'nome' => $lead->name,
+                'celular' => $lead->phone,
+                'data' => $lead->date->format('Y-m-d'),
+                'conversao' => $lead->bought ? 'sim' : 'pendente',
+            ];
+        });
+
+        return view('leads', ['leads' => $leadsFormatados]);
     }
 
     /**
@@ -36,7 +48,8 @@ class LeadController extends Controller
      */
     public function show(Lead $lead)
     {
-        //
+        var_dump($lead);exit;
+        return view('leads', ['lead' => $lead]);
     }
 
     /**

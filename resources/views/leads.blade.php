@@ -3,878 +3,1042 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Switch Tech — Leads</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<title>Violino Academy — Leads</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --ink: #1a1410;
-    --ink-soft: #4a3f35;
-    --paper: #f7f3ee;
-    --paper-mid: #ede7df;
-    --paper-dark: #e4ddd4;
-    --gold: #b8935a;
-    --gold-light: #d4b483;
-    --gold-pale: #f0e6d3;
-    --red: #8b2e1a;
-    --green: #2a5c3f;
-    --green-pale: #e8f2ec;
-    --border: rgba(184,147,90,0.25);
-  }
-
-  html, body {
-    height: 100%;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'DM Mono', monospace;
-  }
-
-  body {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    min-height: 100vh;
-  }
-
-  /* ── SIDEBAR ── */
-  .sidebar {
-    background: var(--ink);
-    display: flex;
-    flex-direction: column;
-    padding: 2rem 1.5rem;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .sidebar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(184,147,90,0.04) 60px, rgba(184,147,90,0.04) 61px),
-      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(184,147,90,0.04) 60px, rgba(184,147,90,0.04) 61px);
-    pointer-events: none;
-  }
-
-  .brand-mark {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 2.5rem;
-    position: relative;
-    z-index: 1;
-  }
-
-  .brand-icon { width: 28px; height: 28px; }
-
-  .brand-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 0.85rem;
-    font-weight: 300;
-    letter-spacing: 0.18em;
-    color: var(--gold-light);
-    text-transform: uppercase;
-    line-height: 1.3;
-  }
-
-  .nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    position: relative;
-    z-index: 1;
-    flex: 1;
-  }
-
-  .nav-section {
-    font-size: 0.55rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(247,243,238,0.2);
-    padding: 0.4rem 0.75rem;
-    margin-top: 1rem;
-  }
-
-  .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0.6rem 0.75rem;
-    border-radius: 2px;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: rgba(247,243,238,0.45);
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-    cursor: pointer;
-  }
-
-  .nav-item:hover { background: rgba(184,147,90,0.08); color: rgba(247,243,238,0.7); }
-  .nav-item.active { background: rgba(184,147,90,0.12); color: var(--gold-light); }
-
-  .nav-item svg { opacity: 0.7; flex-shrink: 0; }
-  .nav-item.active svg { opacity: 1; }
-
-  .sidebar-bottom {
-    position: relative;
-    z-index: 1;
-    border-top: 1px solid rgba(184,147,90,0.15);
-    padding-top: 1rem;
-  }
-
-  .user-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .user-avatar {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    background: rgba(184,147,90,0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.6rem;
-    color: var(--gold-light);
-    letter-spacing: 0.05em;
-    flex-shrink: 0;
-  }
-
-  .user-info { flex: 1; min-width: 0; }
-
-  .user-name {
-    font-size: 0.65rem;
-    color: rgba(247,243,238,0.6);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .user-role {
-    font-size: 0.55rem;
-    color: rgba(247,243,238,0.25);
-    letter-spacing: 0.05em;
-  }
-
-  /* ── MAIN ── */
-  .main {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    height: 100vh;
-  }
-
-  /* Top bar */
-  .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 2rem;
-    border-bottom: 1px solid var(--border);
-    background: var(--paper);
-    flex-shrink: 0;
-    animation: fadeDown 0.4s ease both;
-  }
-
-  .topbar-left h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: var(--ink);
-    line-height: 1;
-  }
-
-  .topbar-left p {
-    font-size: 0.62rem;
-    color: var(--ink-soft);
-    margin-top: 3px;
-    letter-spacing: 0.03em;
-    opacity: 0.6;
-  }
-
-  .topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 0.55rem 1rem;
-    border-radius: 2px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.15s;
-    border: none;
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--ink-soft);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
-  .btn-primary {
-    background: var(--ink);
-    color: var(--gold-light);
-  }
-
-  .btn-primary:hover { background: #2d2620; }
-
-  /* Stats strip */
-  .stats-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
-    animation: fadeDown 0.4s ease 0.05s both;
-  }
-
-  .stat-card {
-    padding: 1rem 2rem;
-    border-right: 1px solid var(--border);
-  }
-
-  .stat-card:last-child { border-right: none; }
-
-  .stat-eyebrow {
-    font-size: 0.58rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    opacity: 0.6;
-    margin-bottom: 4px;
-  }
-
-  .stat-value {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--ink);
-    line-height: 1;
-  }
-
-  .stat-value.gold { color: var(--gold); }
-  .stat-value.green { color: var(--green); }
-
-  .stat-delta {
-    font-size: 0.58rem;
-    color: var(--green);
-    margin-top: 2px;
-  }
-
-  /* Filters */
-  .filters-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 1rem 2rem;
-    border-bottom: 1px solid var(--border);
-    background: var(--paper);
-    flex-shrink: 0;
-    flex-wrap: wrap;
-    animation: fadeDown 0.4s ease 0.1s both;
-  }
-
-  .filter-group {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    flex: 1;
-    min-width: 140px;
-  }
-
-  .filter-label {
-    font-size: 0.55rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    opacity: 0.5;
-  }
-
-  .filter-input {
-    padding: 0.45rem 0.75rem;
-    background: var(--paper-mid);
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.15s, background 0.15s;
-    width: 100%;
-  }
-
-  .filter-input::placeholder { color: rgba(74,63,53,0.3); }
-  .filter-input:focus { border-color: var(--gold); background: #fff; }
-
-  .filter-select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234a3f35' stroke-width='1.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.6rem center;
-    padding-right: 2rem;
-    cursor: pointer;
-  }
-
-  .btn-clear {
-    align-self: flex-end;
-    padding: 0.45rem 0.75rem;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-
-  .btn-clear:hover { border-color: var(--red); color: var(--red); }
-
-  /* Table area */
-  .table-area {
-    flex: 1;
-    overflow-y: auto;
-    padding: 0 2rem 2rem;
-    animation: fadeUp 0.4s ease 0.15s both;
-  }
-
-  .table-area::-webkit-scrollbar { width: 4px; }
-  .table-area::-webkit-scrollbar-track { background: transparent; }
-  .table-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-  }
-
-  thead th {
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-    opacity: 0.6;
-    text-align: left;
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
-    white-space: nowrap;
-    cursor: pointer;
-    user-select: none;
-    transition: color 0.15s;
-  }
-
-  thead th:hover { color: var(--gold); opacity: 1; }
-
-  thead th .sort-icon {
-    display: inline-block;
-    margin-left: 4px;
-    opacity: 0.4;
-    font-size: 0.5rem;
-  }
-
-  thead th.sorted { color: var(--gold); opacity: 1; }
-  thead th.sorted .sort-icon { opacity: 1; }
-
-  tbody tr {
-    border-bottom: 1px solid rgba(184,147,90,0.08);
-    transition: background 0.12s;
-    animation: fadeUp 0.3s ease both;
-  }
-
-  tbody tr:hover { background: var(--gold-pale); }
-
-  tbody td {
-    padding: 0.85rem 1rem;
-    font-size: 0.72rem;
-    color: var(--ink);
-    vertical-align: middle;
-  }
-
-  .td-name {
-    font-weight: 400;
-    color: var(--ink);
-  }
-
-  .td-phone {
-    color: var(--ink-soft);
-    letter-spacing: 0.03em;
-  }
-
-  .td-date {
-    color: var(--ink-soft);
-    font-size: 0.68rem;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 8px;
-    border-radius: 2px;
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .badge-sim {
-    background: var(--green-pale);
-    color: var(--green);
-  }
-
-  .badge-nao {
-    background: rgba(139,46,26,0.07);
-    color: var(--red);
-  }
-
-  .badge-pendente {
-    background: rgba(184,147,90,0.12);
-    color: #7a5c28;
-  }
-
-  .badge::before {
-    content: '';
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-  }
-
-  .td-actions {
-    text-align: right;
-  }
-
-  .btn-row {
-    background: none;
-    border: none;
-    color: var(--ink-soft);
-    cursor: pointer;
-    padding: 4px;
-    opacity: 0.4;
-    transition: opacity 0.15s;
-    font-size: 0.65rem;
-    font-family: 'DM Mono', monospace;
-    letter-spacing: 0.05em;
-  }
-
-  .btn-row:hover { opacity: 1; color: var(--gold); }
-
-  /* Empty state */
-  .empty-state {
-    text-align: center;
-    padding: 4rem 2rem;
-  }
-
-  .empty-state p {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-weight: 300;
-    font-style: italic;
-    color: var(--ink-soft);
-    opacity: 0.5;
-  }
-
-  .empty-state span {
-    display: block;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.62rem;
-    margin-top: 0.5rem;
-    color: var(--ink-soft);
-    opacity: 0.3;
-    letter-spacing: 0.05em;
-  }
-
-  /* Footer */
-  .table-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 2rem;
-    border-top: 1px solid var(--border);
-    background: var(--paper);
-    flex-shrink: 0;
-  }
-
-  .table-count {
-    font-size: 0.62rem;
-    color: var(--ink-soft);
-    opacity: 0.5;
-    letter-spacing: 0.05em;
-  }
-
-  .pagination {
-    display: flex;
-    gap: 4px;
-    align-items: center;
-  }
-
-  .page-btn {
-    width: 28px; height: 28px;
-    display: flex; align-items: center; justify-content: center;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    background: none;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.65rem;
-    color: var(--ink-soft);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-
-  .page-btn:hover { border-color: var(--gold); color: var(--gold); }
-  .page-btn.active { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
-  .page-btn:disabled { opacity: 0.3; cursor: default; }
-
-  @keyframes fadeUp   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes fadeDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
-
-  @media (max-width: 900px) {
-    body { grid-template-columns: 1fr; }
-    .sidebar { display: none; }
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:       #0d0f12;
+  --bg2:      #13161b;
+  --bg3:      #1a1e26;
+  --bg4:      #222733;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --text:     #e8eaf0;
+  --text2:    #8b91a1;
+  --text3:    #555c6e;
+  --gold:     #f0a500;
+  --gold2:    #f7c84a;
+  --gold-bg:  rgba(240,165,0,0.1);
+  --gold-bdr: rgba(240,165,0,0.25);
+  --green:    #22c55e;
+  --green-bg: rgba(34,197,94,0.1);
+  --red:      #ef4444;
+  --red-bg:   rgba(239,68,68,0.1);
+  --blue:     #60a5fa;
+  --blue-bg:  rgba(96,165,250,0.1);
+  --radius:   12px;
+  --radius-sm:8px;
+}
+
+html { font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,15,18,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 1.25rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-dot {
+  width: 32px; height: 32px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-bdr);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.topbar-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.topbar-title span { color: var(--gold); }
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text2);
+  text-decoration: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--text); background: var(--bg3); }
+.nav-link.active { color: var(--gold); background: var(--gold-bg); }
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  white-space: nowrap;
+}
+.btn-ghost { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { color: var(--text); border-color: var(--border2); }
+.btn-gold  { background: var(--gold); color: #000; font-weight: 600; }
+.btn-gold:hover { background: var(--gold2); }
+
+.menu-toggle {
+  display: none;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px;
+  cursor: pointer;
+  color: var(--text2);
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav .nav-link { padding: 10px 12px; font-size: 0.88rem; }
+
+/* ── CONTENT ── */
+.content {
+  flex: 1;
+  padding: 1.5rem 1.25rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.page-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.page-header p { font-size: 0.82rem; color: var(--text2); margin-top: 4px; }
+
+.header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 1.25rem;
+  animation: fadeUp 0.4s ease 0.05s both;
+}
+
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--border2); }
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.stat-card.s-gold::before  { background: var(--gold); }
+.stat-card.s-green::before { background: var(--green); }
+.stat-card.s-blue::before  { background: var(--blue); }
+.stat-card.s-red::before   { background: var(--red); }
+
+.stat-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text3);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-card.s-gold  .stat-value { color: var(--gold); }
+.stat-card.s-green .stat-value { color: var(--green); }
+.stat-card.s-blue  .stat-value { color: var(--blue); }
+.stat-card.s-red   .stat-value { color: var(--red); }
+.stat-sub { font-size: 0.7rem; color: var(--text3); margin-top: 4px; }
+
+/* Panel */
+.panel {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: fadeUp 0.4s ease 0.1s both;
+}
+
+/* Filters desktop */
+.filters-desktop {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1fr 1fr 1.2fr auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.filter-group { display: flex; flex-direction: column; gap: 5px; }
+.filter-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.filter-input {
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.filter-input::placeholder { color: var(--text3); }
+.filter-input:focus { border-color: var(--gold); background: var(--bg4); }
+.filter-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555c6e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+.filter-select option { background: var(--bg3); }
+
+.btn-clear-f {
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+.btn-clear-f:hover { border-color: var(--red); color: var(--red); }
+
+/* Chips */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0.6rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.filter-chips:empty { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  background: var(--gold-bg);
+  border: 1px solid var(--gold-bdr);
+  border-radius: 100px;
+  font-size: 0.68rem;
+  color: var(--gold2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.chip:hover { background: rgba(240,165,0,0.18); }
+.chip-x { font-size: 0.9rem; opacity: 0.7; line-height: 1; }
+
+/* Table */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+table { width: 100%; border-collapse: collapse; min-width: 500px; }
+
+thead th {
+  padding: 10px 16px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+  background: var(--bg2);
+}
+thead th:hover { color: var(--text2); }
+thead th.sorted { color: var(--gold); }
+.sort-icon { margin-left: 4px; opacity: 0.5; font-size: 0.7rem; }
+thead th.sorted .sort-icon { opacity: 1; }
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s;
+  animation: fadeIn 0.25s ease both;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg3); }
+
+tbody td {
+  padding: 13px 16px;
+  font-size: 0.82rem;
+  vertical-align: middle;
+}
+
+.td-avatar { display: flex; align-items: center; gap: 10px; }
+
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.td-name { font-weight: 500; color: var(--text); }
+.td-phone { color: var(--text2); font-size: 0.8rem; }
+.td-date { color: var(--text2); font-size: 0.78rem; white-space: nowrap; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.badge::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+.badge-sim      { background: var(--green-bg); color: var(--green); }
+.badge-nao      { background: var(--red-bg);   color: var(--red); }
+.badge-pendente { background: var(--gold-bg);  color: var(--gold2); }
+
+.td-action { text-align: right; padding-right: 12px; }
+
+.btn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-row:hover { color: var(--text); border-color: var(--border2); background: var(--bg4); }
+
+/* Empty */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 8px;
+  text-align: center;
+}
+.empty-icon {
+  width: 48px; height: 48px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 4px;
+  color: var(--text3);
+}
+.empty-state h3 { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:600; color:var(--text2); }
+.empty-state p { font-size:0.78rem; color:var(--text3); }
+
+/* Footer */
+.table-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.table-count { font-size: 0.72rem; color: var(--text3); }
+.pagination { display: flex; gap: 4px; align-items: center; }
+.page-btn {
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text2);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.page-btn:hover { border-color: var(--border2); color: var(--text); }
+.page-btn.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 600; }
+.page-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+
+/* ── MOBILE CARDS ── */
+.cards-view { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
+
+.lead-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeUp 0.25s ease both;
+  transition: border-color 0.15s;
+}
+.lead-card:hover { border-color: var(--border2); }
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.card-person { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.card-meta { display: flex; flex-direction: column; gap: 4px; }
+.card-phone, .card-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  color: var(--text2);
+}
+.card-date { font-size: 0.7rem; color: var(--text3); }
+
+/* Mobile filter toggle */
+.mobile-filter-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  color: var(--text2);
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.15s;
+}
+.mobile-filter-toggle:hover { border-color: var(--border2); }
+
+.mobile-filters-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.mobile-filters-panel.open { display: flex; }
+
+/* Mobile cards footer */
+.mobile-footer {
+  display: none;
+  margin-top: 1rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.mobile-footer.show { display: flex; }
+
+/* Animations */
+@keyframes fadeUp  { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+
+/* ── BREAKPOINTS ── */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+  .filters-desktop { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .topbar-nav { display: none; }
+  .menu-toggle { display: flex; }
+  .topbar-right .btn-gold { display: none; }
+  .filters-desktop { display: none; }
+  .panel .table-wrap { display: none; }
+  .panel .table-footer { display: none; }
+  .panel .filter-chips { display: none; }
+  .cards-view { display: flex; }
+  .mobile-filter-toggle { display: flex; }
+  .page-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 540px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .stat-value { font-size: 1.5rem; }
+  .content { padding: 1rem; }
+  .topbar { padding: 0 1rem; }
+  .topbar-title { font-size: 0.82rem; }
+}
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
-<aside class="sidebar">
-  <div class="brand-mark">
-    <svg class="brand-icon" viewBox="0 0 36 36" fill="none">
-      <path d="M18 4C18 4 14 8 14 14C14 18 16 20 18 22C20 20 22 18 22 14C22 8 18 4 18 4Z" fill="#b8935a" opacity="0.8"/>
-      <path d="M18 22L18 32" stroke="#b8935a" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M14 28L22 28" stroke="#b8935a" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M10 14C10 14 6 16 6 20C6 23 8 25 10 26" stroke="#d4b483" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
-      <path d="M26 14C26 14 30 16 30 20C30 23 28 25 26 26" stroke="#d4b483" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
-    </svg>
-    <span class="brand-name">Switch<br>Tech</span>
-  </div>
+<header class="topbar">
+  <a class="topbar-brand" href="#">
+    <div class="brand-dot">
+      <svg width="16" height="16" viewBox="0 0 36 36" fill="none">
+        <path d="M18 4C18 4 14 8 14 14C14 18 16 20 18 22C20 20 22 18 22 14C22 8 18 4 18 4Z" fill="#f0a500"/>
+        <path d="M18 22L18 30" stroke="#f0a500" stroke-width="2" stroke-linecap="round"/>
+        <path d="M14 27L22 27" stroke="#f0a500" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="topbar-title">Violino <span>Academy</span></span>
+  </a>
 
-  <nav class="nav">
-    <span class="nav-section">Principal</span>
-    <a class="nav-item" href="#">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+  <nav class="topbar-nav">
+    <a class="nav-link" href="#">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       Dashboard
     </a>
-    <a class="nav-item active" href="#">
+    <a class="nav-link active" href="#">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       Leads
     </a>
-    <a class="nav-item" href="#">
+    <a class="nav-link" href="#">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       Agendamentos
     </a>
-    <span class="nav-section">Relatórios</span>
-    <a class="nav-item" href="#">
+    <a class="nav-link" href="#">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      Conversões
-    </a>
-    <a class="nav-item" href="#">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Histórico
-    </a>
-    <span class="nav-section">Sistema</span>
-    <a class="nav-item" href="#">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
-      Configurações
+      Relatórios
     </a>
   </nav>
 
-  <div class="sidebar-bottom">
-    <div class="user-row">
-      <div class="user-avatar">AB</div>
-      <div class="user-info">
-        <div class="user-name">Admin</div>
-        <div class="user-role">Administrador</div>
-      </div>
-    </div>
+  <div class="topbar-right">
+    <button class="btn btn-ghost" onclick="exportCSV()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Exportar
+    </button>
+    <button class="btn btn-gold">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Novo lead
+    </button>
+    <button class="menu-toggle" onclick="toggleMenu()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
   </div>
-</aside>
+</header>
 
-<!-- MAIN -->
-<main class="main">
+<div class="mobile-nav" id="mobileNav">
+  <a class="nav-link" href="#">Dashboard</a>
+  <a class="nav-link active" href="#">Leads</a>
+  <a class="nav-link" href="#">Agendamentos</a>
+  <a class="nav-link" href="#">Relatórios</a>
+  <div style="height:1px;background:var(--border);margin:4px 0"></div>
+  <a class="nav-link" href="#" style="color:var(--red)">Sair</a>
+</div>
 
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="topbar-left">
+<div class="content">
+
+  <div class="page-header">
+    <div>
       <h1>Leads</h1>
-      <p>Contatos captados pelo atendimento automático</p>
+      <p>Contatos captados pelo atendimento automático via WhatsApp</p>
     </div>
-    <div class="topbar-right">
+    <div class="header-actions">
       <button class="btn btn-ghost" onclick="exportCSV()">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Exportar CSV
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        CSV
       </button>
-      <button class="btn btn-primary">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        Novo lead
+      <button class="btn btn-gold">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo
       </button>
     </div>
   </div>
 
-  <!-- Stats strip -->
-  <div class="stats-strip">
-    <div class="stat-card">
-      <div class="stat-eyebrow">Total de leads</div>
+  <div class="stats-grid">
+    <div class="stat-card s-gold">
+      <div class="stat-label">Total de leads</div>
       <div class="stat-value" id="statTotal">—</div>
+      <div class="stat-sub">todos os registros</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-eyebrow">Este mês</div>
-      <div class="stat-value gold" id="statMes">—</div>
+    <div class="stat-card s-blue">
+      <div class="stat-label">Este mês</div>
+      <div class="stat-value" id="statMes">—</div>
+      <div class="stat-sub" id="statMesLabel">—</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-eyebrow">Convertidos</div>
-      <div class="stat-value green" id="statConv">—</div>
+    <div class="stat-card s-green">
+      <div class="stat-label">Convertidos</div>
+      <div class="stat-value" id="statConv">—</div>
+      <div class="stat-sub">aulas confirmadas</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-eyebrow">Taxa de conversão</div>
-      <div class="stat-value gold" id="statTaxa">—</div>
+    <div class="stat-card s-red">
+      <div class="stat-label">Taxa de conversão</div>
+      <div class="stat-value" id="statTaxa">—</div>
+      <div class="stat-sub">do total captado</div>
     </div>
   </div>
 
-  <!-- Filters -->
-  <div class="filters-bar">
+  <!-- Mobile filter toggle -->
+  <button class="mobile-filter-toggle" onclick="toggleMobileFilters()">
+    <span style="display:flex;align-items:center;gap:8px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+      Filtros
+    </span>
+    <span id="mobileFilterCount" style="font-size:0.7rem;color:var(--gold)"></span>
+  </button>
+
+  <!-- Mobile filters panel -->
+  <div class="mobile-filters-panel" id="mobileFiltersPanel">
     <div class="filter-group">
       <label class="filter-label">Nome</label>
-      <input class="filter-input" type="text" id="fNome" placeholder="Buscar por nome..." oninput="applyFilters()">
+      <input class="filter-input" type="text" id="mfNome" placeholder="Buscar por nome..." oninput="syncFilters('nome',this.value)">
     </div>
     <div class="filter-group">
       <label class="filter-label">Celular</label>
-      <input class="filter-input" type="text" id="fCelular" placeholder="(16) 9..." oninput="applyFilters()">
+      <input class="filter-input" type="text" id="mfCelular" placeholder="(16) 9..." oninput="syncFilters('celular',this.value)">
     </div>
-    <div class="filter-group">
-      <label class="filter-label">Data inicial</label>
-      <input class="filter-input" type="date" id="fDataDe" oninput="applyFilters()">
-    </div>
-    <div class="filter-group">
-      <label class="filter-label">Data final</label>
-      <input class="filter-input" type="date" id="fDataAte" oninput="applyFilters()">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="filter-group">
+        <label class="filter-label">Data de</label>
+        <input class="filter-input" type="date" id="mfDataDe" oninput="syncFilters('dataDe',this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Data até</label>
+        <input class="filter-input" type="date" id="mfDataAte" oninput="syncFilters('dataAte',this.value)">
+      </div>
     </div>
     <div class="filter-group">
       <label class="filter-label">Conversão</label>
-      <select class="filter-input filter-select" id="fConversao" onchange="applyFilters()">
+      <select class="filter-input filter-select" id="mfConversao" onchange="syncFilters('conversao',this.value)">
         <option value="">Todos</option>
         <option value="sim">Convertido</option>
         <option value="pendente">Pendente</option>
         <option value="nao">Não convertido</option>
       </select>
     </div>
-    <button class="btn-clear" onclick="clearFilters()">Limpar filtros</button>
+    <button class="btn-clear-f" onclick="clearFilters()">Limpar filtros</button>
   </div>
 
-  <!-- Table -->
-  <div class="table-area">
-    <table id="leadsTable">
-      <thead>
-        <tr>
-          <th onclick="sortBy('nome')">Nome <span class="sort-icon" id="sort-nome">↕</span></th>
-          <th onclick="sortBy('celular')">Celular <span class="sort-icon" id="sort-celular">↕</span></th>
-          <th onclick="sortBy('data')">Data <span class="sort-icon" id="sort-data">↕</span></th>
-          <th onclick="sortBy('conversao')">Conversão <span class="sort-icon" id="sort-conversao">↕</span></th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="leadsBody"></tbody>
-    </table>
-    <div id="emptyState" class="empty-state" style="display:none">
-      <p>Nenhum lead encontrado</p>
-      <span>Tente ajustar os filtros de pesquisa</span>
+  <!-- Desktop panel -->
+  <div class="panel">
+    <div class="filters-desktop">
+      <div class="filter-group">
+        <label class="filter-label">Nome</label>
+        <input class="filter-input" type="text" id="fNome" placeholder="Buscar por nome..." oninput="syncFilters('nome',this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Celular</label>
+        <input class="filter-input" type="text" id="fCelular" placeholder="(16) 9..." oninput="syncFilters('celular',this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Data inicial</label>
+        <input class="filter-input" type="date" id="fDataDe" oninput="syncFilters('dataDe',this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Data final</label>
+        <input class="filter-input" type="date" id="fDataAte" oninput="syncFilters('dataAte',this.value)">
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Conversão</label>
+        <select class="filter-input filter-select" id="fConversao" onchange="syncFilters('conversao',this.value)">
+          <option value="">Todos</option>
+          <option value="sim">Convertido</option>
+          <option value="pendente">Pendente</option>
+          <option value="nao">Não convertido</option>
+        </select>
+      </div>
+      <button class="btn-clear-f" onclick="clearFilters()">Limpar</button>
+    </div>
+
+    <div class="filter-chips" id="filterChips"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortBy('nome')">Nome <span class="sort-icon" id="sort-nome">↕</span></th>
+            <th onclick="sortBy('celular')">Celular <span class="sort-icon" id="sort-celular">↕</span></th>
+            <th onclick="sortBy('data')">Data <span class="sort-icon" id="sort-data">↕</span></th>
+            <th onclick="sortBy('conversao')">Conversão <span class="sort-icon" id="sort-conversao">↕</span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="leadsBody">
+          {{-- @foreach ($leads as $lead)
+          <tr style="animation-delay:${i*0.03}s">
+            <td><div class="td-avatar"><div class="avatar">${initials(lead.nome)}</div><span class="td-name">{{ $lead->name }}</span></div></td>
+            <td class="td-phone">${l.celular}</td>
+            <td class="td-date">${fmtDate(l.data)}</td>
+            <td>${badgeHtml(l.conversao)}</td>
+            <td class="td-action"><button class="btn-row">Ver <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></td>
+          </tr>
+            {{-- <tr>
+              <td>{{ $lead->name }}</td>
+              <td>{{ $lead->phone }}</td>
+              <td>{{ $lead->date }}</td>
+              <td>{{ $lead->bought ? 'Sim' : 'Não' }}</td>
+            </tr>
+          @endforeach --}}
+        </tbody
+      </table>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <h3>Nenhum lead encontrado</h3>
+        <p>Tente ajustar os filtros de pesquisa</p>
+      </div>
+    </div>
+
+    <div class="table-footer">
+      <span class="table-count" id="tableCount"></span>
+      <div class="pagination" id="pagination"></div>
     </div>
   </div>
 
-  <!-- Footer pagination -->
-  <div class="table-footer">
-    <span class="table-count" id="tableCount"></span>
-    <div class="pagination" id="pagination"></div>
+  <!-- Mobile cards -->
+  <div class="cards-view" id="cardsView"></div>
+
+  <div class="mobile-footer" id="mobileFooter">
+    <span class="table-count" id="mTableCount"></span>
+    <div class="pagination" id="mPagination"></div>
   </div>
 
-</main>
+</div>
 
 <script>
-const LEADS = [
-  { id:1,  nome:'Ana Carolina Ferreira',   celular:'(16) 99812-3344', data:'2026-03-28', conversao:'sim' },
-  { id:2,  nome:'Bruno Henrique Oliveira', celular:'(16) 98765-4321', data:'2026-03-27', conversao:'pendente' },
-  { id:3,  nome:'Camila Santos',           celular:'(16) 97654-3210', data:'2026-03-26', conversao:'nao' },
-  { id:4,  nome:'Diego Almeida',           celular:'(16) 99123-4567', data:'2026-03-25', conversao:'sim' },
-  { id:5,  nome:'Elaine Rodrigues',        celular:'(16) 98234-5678', data:'2026-03-24', conversao:'pendente' },
-  { id:6,  nome:'Fábio Costa',             celular:'(16) 97345-6789', data:'2026-03-22', conversao:'sim' },
-  { id:7,  nome:'Gabriela Nunes',          celular:'(16) 99456-7890', data:'2026-03-20', conversao:'nao' },
-  { id:8,  nome:'Henrique Lima',           celular:'(16) 98567-8901', data:'2026-03-19', conversao:'sim' },
-  { id:9,  nome:'Isabela Martins',         celular:'(16) 97678-9012', data:'2026-03-17', conversao:'pendente' },
-  { id:10, nome:'João Pedro Silva',        celular:'(16) 99789-0123', data:'2026-03-15', conversao:'sim' },
-  { id:11, nome:'Karen Souza',             celular:'(16) 98890-1234', data:'2026-03-12', conversao:'nao' },
-  { id:12, nome:'Lucas Pereira',           celular:'(16) 97901-2345', data:'2026-03-10', conversao:'pendente' },
-  { id:13, nome:'Mariana Azevedo',         celular:'(16) 99012-3456', data:'2026-03-08', conversao:'sim' },
-  { id:14, nome:'Nicolas Carvalho',        celular:'(16) 98123-4567', data:'2026-03-05', conversao:'sim' },
-  { id:15, nome:'Olivia Teixeira',         celular:'(16) 97234-5678', data:'2026-03-03', conversao:'pendente' },
-  { id:16, nome:'Paulo Ribeiro',           celular:'(16) 99345-6789', data:'2026-02-28', conversao:'nao' },
-  { id:17, nome:'Rafaela Gomes',           celular:'(16) 98456-7890', data:'2026-02-25', conversao:'sim' },
-  { id:18, nome:'Samuel Barbosa',          celular:'(16) 97567-8901', data:'2026-02-22', conversao:'pendente' },
-];
+const LEADS = @json($leads);
+console.log(LEADS);
+// const LEADS = [
+//   {id:1,  nome:'Ana Carolina Ferreira',   celular:'(16) 99812-3344', data:'2026-03-28', conversao:'sim'},
+//   {id:2,  nome:'Bruno Henrique Oliveira', celular:'(16) 98765-4321', data:'2026-03-27', conversao:'pendente'},
+//   {id:3,  nome:'Camila Santos',           celular:'(16) 97654-3210', data:'2026-03-26', conversao:'nao'},
+//   {id:4,  nome:'Diego Almeida',           celular:'(16) 99123-4567', data:'2026-03-25', conversao:'sim'},
+//   {id:5,  nome:'Elaine Rodrigues',        celular:'(16) 98234-5678', data:'2026-03-24', conversao:'pendente'},
+//   {id:6,  nome:'Fábio Costa',             celular:'(16) 97345-6789', data:'2026-03-22', conversao:'sim'},
+//   {id:7,  nome:'Gabriela Nunes',          celular:'(16) 99456-7890', data:'2026-03-20', conversao:'nao'},
+//   {id:8,  nome:'Henrique Lima',           celular:'(16) 98567-8901', data:'2026-03-19', conversao:'sim'},
+//   {id:9,  nome:'Isabela Martins',         celular:'(16) 97678-9012', data:'2026-03-17', conversao:'pendente'},
+//   {id:10, nome:'João Pedro Silva',        celular:'(16) 99789-0123', data:'2026-03-15', conversao:'sim'},
+//   {id:11, nome:'Karen Souza',             celular:'(16) 98890-1234', data:'2026-03-12', conversao:'nao'},
+//   {id:12, nome:'Lucas Pereira',           celular:'(16) 97901-2345', data:'2026-03-10', conversao:'pendente'},
+//   {id:13, nome:'Mariana Azevedo',         celular:'(16) 99012-3456', data:'2026-03-08', conversao:'sim'},
+//   {id:14, nome:'Nicolas Carvalho',        celular:'(16) 98123-4567', data:'2026-03-05', conversao:'sim'},
+//   {id:15, nome:'Olivia Teixeira',         celular:'(16) 97234-5678', data:'2026-03-03', conversao:'pendente'},
+//   {id:16, nome:'Paulo Ribeiro',           celular:'(16) 99345-6789', data:'2026-02-28', conversao:'nao'},
+//   {id:17, nome:'Rafaela Gomes',           celular:'(16) 98456-7890', data:'2026-02-25', conversao:'sim'},
+//   {id:18, nome:'Samuel Barbosa',          celular:'(16) 97567-8901', data:'2026-02-22', conversao:'pendente'},
+// ];
 
 const PER_PAGE = 10;
-let filtered = [...LEADS];
-let currentPage = 1;
-let sortField = 'data';
-let sortDir = -1;
+let filtered = [...LEADS], currentPage = 1, sortField = 'data', sortDir = -1, activeFilters = {};
 
-function formatDate(d) {
-  const [y,m,day] = d.split('-');
-  return `${day}/${m}/${y}`;
+const initials = n => n.split(' ').slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const fmtDate  = d => { const [y,m,day]=d.split('-'); return `${day}/${m}/${y}`; };
+
+function badgeHtml(c) {
+  const m = {sim:['badge-sim','Convertido'],nao:['badge-nao','Não conv.'],pendente:['badge-pendente','Pendente']};
+  const [cls,lbl] = m[c]||['badge-pendente','—'];
+  return `<span class="badge ${cls}">${lbl}</span>`;
 }
 
-function badgeHtml(conv) {
-  const map = {
-    sim:      ['badge-sim',      'Convertido'],
-    nao:      ['badge-nao',      'Não conv.'],
-    pendente: ['badge-pendente', 'Pendente'],
-  };
-  const [cls, label] = map[conv] || ['badge-pendente','—'];
-  return `<span class="badge ${cls}">${label}</span>`;
-}
-
-function renderTable() {
-  const start = (currentPage - 1) * PER_PAGE;
-  const page  = filtered.slice(start, start + PER_PAGE);
+function render() {
+  const start = (currentPage-1)*PER_PAGE;
+  const page  = filtered.slice(start, start+PER_PAGE);
   const tbody = document.getElementById('leadsBody');
   const empty = document.getElementById('emptyState');
+  const cards = document.getElementById('cardsView');
+  const mfoot = document.getElementById('mobileFooter');
+  mfoot.classList.remove('show');
 
   if (!filtered.length) {
     tbody.innerHTML = '';
-    empty.style.display = 'block';
-  } else {
-    empty.style.display = 'none';
-    tbody.innerHTML = page.map((l, i) => `
-      <tr style="animation-delay:${i * 0.03}s">
-        <td class="td-name">${l.nome}</td>
-        <td class="td-phone">${l.celular}</td>
-        <td class="td-date">${formatDate(l.data)}</td>
-        <td>${badgeHtml(l.conversao)}</td>
-        <td class="td-actions">
-          <button class="btn-row" title="Ver detalhes">detalhes →</button>
-        </td>
-      </tr>
-    `).join('');
+    empty.style.display = 'flex';
+    cards.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text3);font-size:0.82rem">Nenhum lead encontrado</div>`;
+    // mfoot.classList.remove('show');
+    document.getElementById('tableCount').textContent = '0 registros';
+    document.getElementById('mTableCount').textContent = '0 registros';
+    document.getElementById('pagination').innerHTML = '';
+    document.getElementById('mPagination').innerHTML = '';
+    return;
   }
 
-  document.getElementById('tableCount').textContent =
-    `Exibindo ${Math.min(start+1, filtered.length)}–${Math.min(start+PER_PAGE, filtered.length)} de ${filtered.length} registro${filtered.length !== 1 ? 's' : ''}`;
+  empty.style.display = 'none';
+  // mfoot.classList.add('show');
 
-  renderPagination();
-  updateStats();
+  tbody.innerHTML = page.map((l,i) => `
+    <tr style="animation-delay:${i*0.03}s">
+      <td><div class="td-avatar"><div class="avatar">${initials(l.nome)}</div><span class="td-name">${l.nome}</span></div></td>
+      <td class="td-phone">${l.celular}</td>
+      <td class="td-date">${fmtDate(l.data)}</td>
+      <td>${badgeHtml(l.conversao)}</td>
+      <td class="td-action"><button class="btn-row">Ver <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></td>
+    </tr>
+  `).join('');
+
+  cards.innerHTML = page.map((l,i) => `
+    <div class="lead-card" style="animation-delay:${i*0.04}s">
+      <div class="card-top">
+        <div class="card-person">
+          <div class="avatar">${initials(l.nome)}</div>
+          <span class="card-name">${l.nome}</span>
+        </div>
+        ${badgeHtml(l.conversao)}
+      </div>
+      <div class="card-bottom">
+        <div class="card-meta">
+          <div class="card-phone">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            ${l.celular}
+          </div>
+          <div class="card-date">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            ${fmtDate(l.data)}
+          </div>
+        </div>
+        <button class="btn-row" style="font-size:0.72rem">Detalhes <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+      </div>
+    </div>
+  `).join('');
+
+  const total = filtered.length;
+  const s = Math.min(start+1,total), e = Math.min(start+PER_PAGE,total);
+  const txt = `${s}–${e} de ${total} registro${total!==1?'s':''}`;
+  document.getElementById('tableCount').textContent = txt;
+  document.getElementById('mTableCount').textContent = txt;
+  renderPag('pagination'); renderPag('mPagination');
+  updateStats(); renderChips();
 }
 
-function renderPagination() {
-  const total = Math.ceil(filtered.length / PER_PAGE);
-  const pag = document.getElementById('pagination');
-  if (total <= 1) { pag.innerHTML = ''; return; }
-
-  let html = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
-  for (let i = 1; i <= total; i++) {
-    html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
-  }
-  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}>›</button>`;
-  pag.innerHTML = html;
+function renderPag(id) {
+  const total = Math.ceil(filtered.length/PER_PAGE);
+  const el = document.getElementById(id);
+  if (total<=1) { el.innerHTML=''; return; }
+  let h = `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>‹</button>`;
+  for (let i=1;i<=total;i++) h+=`<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  h+=`<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}>›</button>`;
+  el.innerHTML=h;
 }
 
 function goPage(p) {
-  const total = Math.ceil(filtered.length / PER_PAGE);
-  if (p < 1 || p > total) return;
-  currentPage = p;
-  renderTable();
+  const total=Math.ceil(filtered.length/PER_PAGE);
+  if(p<1||p>total) return;
+  currentPage=p; render();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function updateStats() {
   const now = new Date();
+  // const mes = LEADS.filter(l=>{const d=new Date(l.data);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
   const mes = LEADS.filter(l => {
-    const d = new Date(l.data);
-    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-  }).length;
-  const conv = LEADS.filter(l => l.conversao === 'sim').length;
-  const taxa = Math.round((conv / LEADS.length) * 100);
+    const [ano, mes, dia] = l.data.split('-').map(Number);
 
+    return ano === now.getFullYear() &&
+          (mes - 1) === now.getMonth();
+  }).length;
+  const conv = LEADS.filter(l=>l.conversao==='sim').length;
   document.getElementById('statTotal').textContent = LEADS.length;
   document.getElementById('statMes').textContent = mes;
   document.getElementById('statConv').textContent = conv;
-  document.getElementById('statTaxa').textContent = taxa + '%';
+  document.getElementById('statTaxa').textContent = Math.round((conv/LEADS.length)*100)+'%';
+  const meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  document.getElementById('statMesLabel').textContent = `${meses[now.getMonth()]} ${now.getFullYear()}`;
+}
+
+function syncFilters(key,val) {
+  if(val) activeFilters[key]=val; else delete activeFilters[key];
+  applyFilters(); updateMFC();
 }
 
 function applyFilters() {
-  const nome     = document.getElementById('fNome').value.toLowerCase().trim();
-  const celular  = document.getElementById('fCelular').value.trim();
-  const dataDe   = document.getElementById('fDataDe').value;
-  const dataAte  = document.getElementById('fDataAte').value;
-  const conversao = document.getElementById('fConversao').value;
-
   filtered = LEADS.filter(l => {
-    if (nome    && !l.nome.toLowerCase().includes(nome)) return false;
-    if (celular && !l.celular.includes(celular)) return false;
-    if (dataDe  && l.data < dataDe) return false;
-    if (dataAte && l.data > dataAte) return false;
-    if (conversao && l.conversao !== conversao) return false;
+    if(activeFilters.nome    && !l.nome.toLowerCase().includes(activeFilters.nome.toLowerCase())) return false;
+    if(activeFilters.celular && !l.celular.includes(activeFilters.celular)) return false;
+    if(activeFilters.dataDe  && l.data<activeFilters.dataDe) return false;
+    if(activeFilters.dataAte && l.data>activeFilters.dataAte) return false;
+    if(activeFilters.conversao && l.conversao!==activeFilters.conversao) return false;
     return true;
   });
-
-  sortData();
-  currentPage = 1;
-  renderTable();
+  sortData(); currentPage=1; render();
 }
 
-function sortBy(field) {
-  if (sortField === field) { sortDir *= -1; }
-  else { sortField = field; sortDir = 1; }
-
-  document.querySelectorAll('thead th').forEach(th => th.classList.remove('sorted'));
-  const th = document.querySelector(`#sort-${field}`)?.closest('th');
-  if (th) th.classList.add('sorted');
-  document.querySelectorAll('.sort-icon').forEach(el => el.textContent = '↕');
-  const icon = document.getElementById(`sort-${field}`);
-  if (icon) icon.textContent = sortDir === 1 ? '↑' : '↓';
-
-  sortData();
-  renderTable();
+function renderChips() {
+  const labels={nome:'Nome',celular:'Celular',dataDe:'De',dataAte:'Até',conversao:'Conversão'};
+  document.getElementById('filterChips').innerHTML = Object.entries(activeFilters).map(([k,v])=>
+    `<span class="chip" onclick="removeFilter('${k}')"><span>${labels[k]}: ${v}</span><span class="chip-x">×</span></span>`
+  ).join('');
 }
 
-function sortData() {
-  filtered.sort((a, b) => {
-    let av = a[sortField], bv = b[sortField];
-    if (typeof av === 'string') av = av.toLowerCase();
-    if (typeof bv === 'string') bv = bv.toLowerCase();
-    return av < bv ? -sortDir : av > bv ? sortDir : 0;
-  });
+function removeFilter(key) {
+  delete activeFilters[key];
+  const m={nome:['fNome','mfNome'],celular:['fCelular','mfCelular'],dataDe:['fDataDe','mfDataDe'],dataAte:['fDataAte','mfDataAte'],conversao:['fConversao','mfConversao']};
+  (m[key]||[]).forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  applyFilters(); updateMFC();
 }
 
 function clearFilters() {
-  ['fNome','fCelular','fDataDe','fDataAte'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('fConversao').value = '';
-  filtered = [...LEADS];
-  sortData();
-  currentPage = 1;
-  renderTable();
+  activeFilters={};
+  ['fNome','fCelular','fDataDe','fDataAte','fConversao','mfNome','mfCelular','mfDataDe','mfDataAte','mfConversao']
+    .forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  filtered=[...LEADS]; sortData(); currentPage=1; render(); updateMFC();
+}
+
+function updateMFC() {
+  const n=Object.keys(activeFilters).length;
+  document.getElementById('mobileFilterCount').textContent=n?`${n} ativo${n>1?'s':''}` :'';
+}
+
+function sortBy(field) {
+  if(sortField===field) sortDir*=-1; else{sortField=field;sortDir=1;}
+  document.querySelectorAll('thead th').forEach(th=>th.classList.remove('sorted'));
+  document.querySelectorAll('.sort-icon').forEach(el=>el.textContent='↕');
+  const icon=document.getElementById(`sort-${field}`);
+  if(icon){icon.textContent=sortDir===1?'↑':'↓';icon.closest('th').classList.add('sorted');}
+  sortData(); render();
+}
+
+function sortData() {
+  filtered.sort((a,b)=>{
+    let av=a[sortField],bv=b[sortField];
+    if(typeof av==='string'){av=av.toLowerCase();bv=bv.toLowerCase();}
+    return av<bv?-sortDir:av>bv?sortDir:0;
+  });
 }
 
 function exportCSV() {
-  const rows = [['Nome','Celular','Data','Conversão']];
-  filtered.forEach(l => rows.push([l.nome, l.celular, formatDate(l.data), l.conversao]));
-  const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = 'leads_violino_academy.csv';
+  const rows=[['Nome','Celular','Data','Conversão']];
+  filtered.forEach(l=>rows.push([l.nome,l.celular,fmtDate(l.data),l.conversao]));
+  const csv=rows.map(r=>r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='leads_violino_academy.csv';
   a.click();
 }
 
-// Init
-sortData();
-renderTable();
+function toggleMenu(){document.getElementById('mobileNav').classList.toggle('open');}
+function toggleMobileFilters(){document.getElementById('mobileFiltersPanel').classList.toggle('open');}
+
+sortData(); render();
 </script>
 </body>
 </html>
