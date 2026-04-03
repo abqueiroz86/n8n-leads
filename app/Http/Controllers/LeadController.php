@@ -17,7 +17,7 @@ class LeadController extends Controller
         $leadsFormatados = $leads->map(function ($lead) {
             return [
                 'id' => $lead->id,
-                'nome' => $lead->name,
+                'nome' => $lead->name != null ? $lead->name : '',
                 'celular' => $lead->phone,
                 'data' => $lead->date->format('Y-m-d'),
                 'conversao' => $lead->bought ? 'sim' : 'pendente',
