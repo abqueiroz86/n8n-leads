@@ -42,7 +42,6 @@ body {
   flex-direction: column;
 }
 
-/* ── TOPBAR ── */
 .topbar {
   position: sticky;
   top: 0;
@@ -58,7 +57,6 @@ body {
   justify-content: space-between;
   gap: 1rem;
 }
-
 .topbar-brand {
   display: flex;
   align-items: center;
@@ -66,7 +64,6 @@ body {
   text-decoration: none;
   flex-shrink: 0;
 }
-
 .brand-dot {
   width: 32px; height: 32px;
   background: var(--gold-bg);
@@ -74,7 +71,6 @@ body {
   border-radius: 8px;
   display: flex; align-items: center; justify-content: center;
 }
-
 .topbar-title {
   font-family: 'Syne', sans-serif;
   font-size: 0.9rem;
@@ -83,13 +79,7 @@ body {
   letter-spacing: -0.01em;
 }
 .topbar-title span { color: var(--gold); }
-
-.topbar-nav {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-
+.topbar-nav { display: flex; align-items: center; gap: 2px; }
 .nav-link {
   display: flex;
   align-items: center;
@@ -105,14 +95,7 @@ body {
 }
 .nav-link:hover { color: var(--text); background: var(--bg3); }
 .nav-link.active { color: var(--gold); background: var(--gold-bg); }
-
-.topbar-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -131,7 +114,6 @@ body {
 .btn-ghost:hover { color: var(--text); border-color: var(--border2); }
 .btn-gold  { background: var(--gold); color: #000; font-weight: 600; }
 .btn-gold:hover { background: var(--gold2); }
-
 .menu-toggle {
   display: none;
   background: var(--bg3);
@@ -143,7 +125,6 @@ body {
   align-items: center;
   justify-content: center;
 }
-
 .mobile-nav {
   display: none;
   flex-direction: column;
@@ -155,7 +136,6 @@ body {
 .mobile-nav.open { display: flex; }
 .mobile-nav .nav-link { padding: 10px 12px; font-size: 0.88rem; }
 
-/* ── CONTENT ── */
 .content {
   flex: 1;
   padding: 1.5rem 1.25rem 2rem;
@@ -163,7 +143,6 @@ body {
   margin: 0 auto;
   width: 100%;
 }
-
 .page-header {
   display: flex;
   align-items: flex-start;
@@ -172,7 +151,6 @@ body {
   margin-bottom: 1.5rem;
   animation: fadeUp 0.4s ease both;
 }
-
 .page-header h1 {
   font-family: 'Syne', sans-serif;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
@@ -181,10 +159,8 @@ body {
   line-height: 1;
 }
 .page-header p { font-size: 0.82rem; color: var(--text2); margin-top: 4px; }
-
 .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
-/* Stats */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -192,7 +168,6 @@ body {
   margin-bottom: 1.25rem;
   animation: fadeUp 0.4s ease 0.05s both;
 }
-
 .stat-card {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -214,7 +189,6 @@ body {
 .stat-card.s-green::before { background: var(--green); }
 .stat-card.s-blue::before  { background: var(--blue); }
 .stat-card.s-red::before   { background: var(--red); }
-
 .stat-label {
   font-size: 0.7rem;
   font-weight: 500;
@@ -236,7 +210,6 @@ body {
 .stat-card.s-red   .stat-value { color: var(--red); }
 .stat-sub { font-size: 0.7rem; color: var(--text3); margin-top: 4px; }
 
-/* Panel */
 .panel {
   background: var(--bg2);
   border: 1px solid var(--border);
@@ -244,8 +217,6 @@ body {
   overflow: hidden;
   animation: fadeUp 0.4s ease 0.1s both;
 }
-
-/* Filters desktop */
 .filters-desktop {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border);
@@ -254,7 +225,6 @@ body {
   gap: 8px;
   align-items: end;
 }
-
 .filter-group { display: flex; flex-direction: column; gap: 5px; }
 .filter-label {
   font-size: 0.65rem;
@@ -286,7 +256,6 @@ body {
   cursor: pointer;
 }
 .filter-select option { background: var(--bg3); }
-
 .btn-clear-f {
   padding: 8px 14px;
   background: transparent;
@@ -302,7 +271,6 @@ body {
 }
 .btn-clear-f:hover { border-color: var(--red); color: var(--red); }
 
-/* Chips */
 .filter-chips {
   display: flex;
   flex-wrap: wrap;
@@ -311,7 +279,6 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .filter-chips:empty { display: none; }
-
 .chip {
   display: inline-flex;
   align-items: center;
@@ -328,11 +295,8 @@ body {
 .chip:hover { background: rgba(240,165,0,0.18); }
 .chip-x { font-size: 0.9rem; opacity: 0.7; line-height: 1; }
 
-/* Table */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
 table { width: 100%; border-collapse: collapse; min-width: 500px; }
-
 thead th {
   padding: 10px 16px;
   font-size: 0.65rem;
@@ -352,7 +316,6 @@ thead th:hover { color: var(--text2); }
 thead th.sorted { color: var(--gold); }
 .sort-icon { margin-left: 4px; opacity: 0.5; font-size: 0.7rem; }
 thead th.sorted .sort-icon { opacity: 1; }
-
 tbody tr {
   border-bottom: 1px solid var(--border);
   transition: background 0.12s;
@@ -360,15 +323,8 @@ tbody tr {
 }
 tbody tr:last-child { border-bottom: none; }
 tbody tr:hover { background: var(--bg3); }
-
-tbody td {
-  padding: 13px 16px;
-  font-size: 0.82rem;
-  vertical-align: middle;
-}
-
+tbody td { padding: 13px 16px; font-size: 0.82rem; vertical-align: middle; }
 .td-avatar { display: flex; align-items: center; gap: 10px; }
-
 .avatar {
   width: 34px; height: 34px;
   border-radius: 50%;
@@ -381,11 +337,9 @@ tbody td {
   color: var(--gold);
   flex-shrink: 0;
 }
-
 .td-name { font-weight: 500; color: var(--text); }
 .td-phone { color: var(--text2); font-size: 0.8rem; }
 .td-date { color: var(--text2); font-size: 0.78rem; white-space: nowrap; }
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -400,9 +354,7 @@ tbody td {
 .badge-sim      { background: var(--green-bg); color: var(--green); }
 .badge-nao      { background: var(--red-bg);   color: var(--red); }
 .badge-pendente { background: var(--gold-bg);  color: var(--gold2); }
-
 .td-action { text-align: right; padding-right: 12px; }
-
 .btn-row {
   display: inline-flex;
   align-items: center;
@@ -419,7 +371,6 @@ tbody td {
 }
 .btn-row:hover { color: var(--text); border-color: var(--border2); background: var(--bg4); }
 
-/* Empty */
 .empty-state {
   display: none;
   flex-direction: column;
@@ -441,7 +392,6 @@ tbody td {
 .empty-state h3 { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:600; color:var(--text2); }
 .empty-state p { font-size:0.78rem; color:var(--text3); }
 
-/* Footer */
 .table-footer {
   display: flex;
   align-items: center;
@@ -471,8 +421,15 @@ tbody td {
 .page-btn.active { background: var(--gold); color: #000; border-color: var(--gold); font-weight: 600; }
 .page-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
 
-/* ── MOBILE CARDS ── */
-.cards-view { display: none; flex-direction: column; gap: 10px; padding-top: 4px; }
+/* ── MOBILE CARDS ──
+   Controlado 100% pelo CSS via media query.
+   O JS não toca no display deste elemento. */
+.cards-view {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
 
 .lead-card {
   background: var(--bg2);
@@ -486,13 +443,7 @@ tbody td {
   transition: border-color 0.15s;
 }
 .lead-card:hover { border-color: var(--border2); }
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .card-person { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .card-name {
   font-family: 'Syne', sans-serif;
@@ -512,16 +463,9 @@ tbody td {
   border-top: 1px solid var(--border);
 }
 .card-meta { display: flex; flex-direction: column; gap: 4px; }
-.card-phone, .card-date {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.75rem;
-  color: var(--text2);
-}
+.card-phone, .card-date { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: var(--text2); }
 .card-date { font-size: 0.7rem; color: var(--text3); }
 
-/* Mobile filter toggle */
 .mobile-filter-toggle {
   display: none;
   width: 100%;
@@ -552,7 +496,6 @@ tbody td {
 }
 .mobile-filters-panel.open { display: flex; }
 
-/* Mobile cards footer */
 .mobile-footer {
   display: none;
   margin-top: 1rem;
@@ -565,13 +508,10 @@ tbody td {
   gap: 1rem;
   flex-wrap: wrap;
 }
-.mobile-footer.show { display: flex; }
 
-/* Animations */
 @keyframes fadeUp  { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
 
-/* ── BREAKPOINTS ── */
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2,1fr); }
   .filters-desktop { grid-template-columns: 1fr 1fr 1fr; }
@@ -585,9 +525,12 @@ tbody td {
   .panel .table-wrap { display: none; }
   .panel .table-footer { display: none; }
   .panel .filter-chips { display: none; }
-  .cards-view { display: flex; }
   .mobile-filter-toggle { display: flex; }
   .page-header { flex-direction: column; align-items: flex-start; }
+
+  /* Cards e footer mobile: aparecem APENAS aqui, controlados só pelo CSS */
+  .cards-view { display: flex; }
+  .mobile-footer { display: flex; }
 }
 
 @media (max-width: 540px) {
@@ -612,7 +555,6 @@ tbody td {
     </div>
     <span class="topbar-title">Violino <span>Academy</span></span>
   </a>
-
   <nav class="topbar-nav">
     <a class="nav-link" href="#">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -631,7 +573,6 @@ tbody td {
       Relatórios
     </a>
   </nav>
-
   <div class="topbar-right">
     <button class="btn btn-ghost" onclick="exportCSV()">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -657,7 +598,6 @@ tbody td {
 </div>
 
 <div class="content">
-
   <div class="page-header">
     <div>
       <h1>Leads</h1>
@@ -698,7 +638,6 @@ tbody td {
     </div>
   </div>
 
-  <!-- Mobile filter toggle -->
   <button class="mobile-filter-toggle" onclick="toggleMobileFilters()">
     <span style="display:flex;align-items:center;gap:8px">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
@@ -707,7 +646,6 @@ tbody td {
     <span id="mobileFilterCount" style="font-size:0.7rem;color:var(--gold)"></span>
   </button>
 
-  <!-- Mobile filters panel -->
   <div class="mobile-filters-panel" id="mobileFiltersPanel">
     <div class="filter-group">
       <label class="filter-label">Nome</label>
@@ -739,7 +677,6 @@ tbody td {
     <button class="btn-clear-f" onclick="clearFilters()">Limpar filtros</button>
   </div>
 
-  <!-- Desktop panel -->
   <div class="panel">
     <div class="filters-desktop">
       <div class="filter-group">
@@ -783,23 +720,7 @@ tbody td {
             <th></th>
           </tr>
         </thead>
-        <tbody id="leadsBody">
-          {{-- @foreach ($leads as $lead)
-          <tr style="animation-delay:${i*0.03}s">
-            <td><div class="td-avatar"><div class="avatar">${initials(lead.nome)}</div><span class="td-name">{{ $lead->name }}</span></div></td>
-            <td class="td-phone">${l.celular}</td>
-            <td class="td-date">${fmtDate(l.data)}</td>
-            <td>${badgeHtml(l.conversao)}</td>
-            <td class="td-action"><button class="btn-row">Ver <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></td>
-          </tr>
-            {{-- <tr>
-              <td>{{ $lead->name }}</td>
-              <td>{{ $lead->phone }}</td>
-              <td>{{ $lead->date }}</td>
-              <td>{{ $lead->bought ? 'Sim' : 'Não' }}</td>
-            </tr>
-          @endforeach --}}
-        </tbody
+        <tbody id="leadsBody"></tbody>
       </table>
       <div id="emptyState" class="empty-state">
         <div class="empty-icon">
@@ -816,19 +737,19 @@ tbody td {
     </div>
   </div>
 
-  <!-- Mobile cards -->
+  <!-- Mobile cards: o CSS mostra/esconde via media query. O JS só popula o innerHTML. -->
   <div class="cards-view" id="cardsView"></div>
 
+  <!-- Mobile footer: idem, só CSS controla o display -->
   <div class="mobile-footer" id="mobileFooter">
     <span class="table-count" id="mTableCount"></span>
     <div class="pagination" id="mPagination"></div>
   </div>
-
 </div>
 
 <script>
+// Troque pela diretiva Laravel: const LEADS = @json($leads);
 const LEADS = @json($leads);
-console.log(LEADS);
 // const LEADS = [
 //   {id:1,  nome:'Ana Carolina Ferreira',   celular:'(16) 99812-3344', data:'2026-03-28', conversao:'sim'},
 //   {id:2,  nome:'Bruno Henrique Oliveira', celular:'(16) 98765-4321', data:'2026-03-27', conversao:'pendente'},
@@ -868,14 +789,16 @@ function render() {
   const tbody = document.getElementById('leadsBody');
   const empty = document.getElementById('emptyState');
   const cards = document.getElementById('cardsView');
-  const mfoot = document.getElementById('mobileFooter');
-  mfoot.classList.remove('show');
 
+  // ── sem dados ──
   if (!filtered.length) {
     tbody.innerHTML = '';
     empty.style.display = 'flex';
-    cards.innerHTML = `<div style="text-align:center;padding:3rem 1rem;color:var(--text3);font-size:0.82rem">Nenhum lead encontrado</div>`;
-    // mfoot.classList.remove('show');
+    cards.innerHTML = `
+      <div style="text-align:center;padding:3rem 1rem;color:var(--text3);font-size:0.82rem;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" style="color:var(--text3)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        <span>Nenhum lead encontrado</span>
+      </div>`;
     document.getElementById('tableCount').textContent = '0 registros';
     document.getElementById('mTableCount').textContent = '0 registros';
     document.getElementById('pagination').innerHTML = '';
@@ -883,8 +806,8 @@ function render() {
     return;
   }
 
+  // ── com dados ──
   empty.style.display = 'none';
-  // mfoot.classList.add('show');
 
   tbody.innerHTML = page.map((l,i) => `
     <tr style="animation-delay:${i*0.03}s">
@@ -926,8 +849,10 @@ function render() {
   const txt = `${s}–${e} de ${total} registro${total!==1?'s':''}`;
   document.getElementById('tableCount').textContent = txt;
   document.getElementById('mTableCount').textContent = txt;
-  renderPag('pagination'); renderPag('mPagination');
-  updateStats(); renderChips();
+  renderPag('pagination');
+  renderPag('mPagination');
+  updateStats();
+  renderChips();
 }
 
 function renderPag(id) {
@@ -949,12 +874,9 @@ function goPage(p) {
 
 function updateStats() {
   const now = new Date();
-  // const mes = LEADS.filter(l=>{const d=new Date(l.data);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).length;
   const mes = LEADS.filter(l => {
-    const [ano, mes, dia] = l.data.split('-').map(Number);
-
-    return ano === now.getFullYear() &&
-          (mes - 1) === now.getMonth();
+    const [ano,m] = l.data.split('-').map(Number);
+    return ano === now.getFullYear() && (m-1) === now.getMonth();
   }).length;
   const conv = LEADS.filter(l=>l.conversao==='sim').length;
   document.getElementById('statTotal').textContent = LEADS.length;
@@ -972,10 +894,10 @@ function syncFilters(key,val) {
 
 function applyFilters() {
   filtered = LEADS.filter(l => {
-    if(activeFilters.nome    && !l.nome.toLowerCase().includes(activeFilters.nome.toLowerCase())) return false;
-    if(activeFilters.celular && !l.celular.includes(activeFilters.celular)) return false;
-    if(activeFilters.dataDe  && l.data<activeFilters.dataDe) return false;
-    if(activeFilters.dataAte && l.data>activeFilters.dataAte) return false;
+    if(activeFilters.nome     && !l.nome.toLowerCase().includes(activeFilters.nome.toLowerCase())) return false;
+    if(activeFilters.celular  && !l.celular.includes(activeFilters.celular)) return false;
+    if(activeFilters.dataDe   && l.data<activeFilters.dataDe) return false;
+    if(activeFilters.dataAte  && l.data>activeFilters.dataAte) return false;
     if(activeFilters.conversao && l.conversao!==activeFilters.conversao) return false;
     return true;
   });
